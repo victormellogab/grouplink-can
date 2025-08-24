@@ -84,3 +84,4 @@ def salvar_csv_novo(csv_novo_path, csv_destino):
         f"✅ Merge concluído: {len(df_final)} linhas "
         f"(sep='{sep_out}', enc='{enc_out}')"
     )
+ 

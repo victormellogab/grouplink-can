@@ -11,3 +11,4 @@ def gerar_relatorio(payload):
     
     # Apenas retorna o id ou nome
     return report_id, report_name
+ 

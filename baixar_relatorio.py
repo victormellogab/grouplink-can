@@ -45,4 +45,3 @@ def baixar_relatorio(destino_csv, wait_time=30):
 
     # Indica que o CSV foi atualizado com sucesso
     print(f"📄 CSV atualizado em: {destino_csv}")
- 

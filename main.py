@@ -23,3 +23,4 @@ if __name__ == "__main__":
     except Exception as e:
         # Captura e exibe erros que ocorrerem durante geração ou download
         print(f"Erro no relatório {report_name}: {e}")
+ 

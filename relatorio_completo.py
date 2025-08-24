@@ -30,3 +30,4 @@ def gerar_payload():
             "group_ids": []  # --> Lista de grupos vazia por padrão
         }
     }
+ 

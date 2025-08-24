@@ -16,3 +16,4 @@ def normalizar_csv(arquivo, separador_alvo=";"):
 
     # Indica que o CSV foi normalizado com sucesso
     print(f"✅ CSV normalizado: {arquivo}")
+ 

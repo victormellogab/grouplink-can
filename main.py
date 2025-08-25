@@ -6,21 +6,21 @@ if __name__ == "__main__":
     # Pasta onde os relatórios gerados serão salvos
     pasta_destino = r"C:\relatorios-grouplink\nao-excluir"
 
-    # Cria o payload com os parâmetros do relatório
+    # 1. Cria o payload com os parâmetros do relatório
     payload = gerar_payload()
     report_name = payload["name"]
 
     print(f"\n=== Gerando {report_name} ===")
     try:
-        # Envia requisição POST para gerar o relatório na API
+        # 2. Solicita à API a criação do relatório (POST /reports)
         report_id, report_name = gerar_relatorio(payload)
 
-        # Baixa o relatório já gerado e salva em CSV local
+        # 3. Baixa o relatório mais recente (buscando a URL correta via GET /reports?name=...)
         baixar_relatorio(
+            report_name=report_name,  # <- novo parâmetro!
             destino_csv=f"{pasta_destino}\\{report_name}.csv",
-            wait_time=30  # --> Tempo de espera para o relatório ficar pronto
+            wait_time=30
         )
     except Exception as e:
         # Captura e exibe erros que ocorrerem durante geração ou download
         print(f"Erro no relatório {report_name}: {e}")
- 

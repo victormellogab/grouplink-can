@@ -22,13 +22,17 @@ python main.py
 
 Saída esperada:
 ```text
-C:\relatorios-grouplink\nao-excluir
+=== Gerando relatorio_completo_leituras ===
+⏳ Aguardando 30s para o relatório ser gerado...
+➡️ Baixando relatório: relatorio_completo_leituras (ID 394332)
+✅ Merge concluído: 10234 linhas (sep=';', enc='utf-8-sig')
+📄 CSV atualizado em: C:\relatorios-grouplink\nao-excluir\relatorio_completo_leituras.csv
 ```
 
 
 ## 🌐 Funcionamento do Script
 
-### 1. Envia uma requisição para gerar o relatório
+### 1. Envia uma requisição (POST /reports) para gerar o relatório
 O endpoint principal para criação de relatórios é:
 
 ```http
@@ -51,17 +55,42 @@ POST https://grouplink-api.grouplinkone.com/reports
 Com isso, o código então envia essa requisição para criar o relatório no servidor. 
 
 
-### 2. Download automático do relatório
-Agora que o relatório já foi criado, o código faz uma requisição GET no link:
-```bash
-https://gl-uploads-oo-prod.nyc3.digitaloceanspaces.com/gl-uploads-oo-prod/jobs/org-id{ORG_ID}/384000/output.zip?response-content-disposition=attachment%3B%20filename%3D%22hhh.zip%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=DO801RLNQKGV6UM4A62V%2F20250822%2Fnyc3%2Fs3%2Faws4_request&X-Amz-Date=20250822T155449Z&X-Amz-Expires=300000&X-Amz-SignedHeaders=host&X-Amz-Signature=9ed1a78eb9c623368773063610999dbd4ebb1afaa7ff25d3390244e8860c5e2b
+### 2. Busca do relatório gerado (GET /reports?name=)
+Após aguardar alguns segundos, o script consulta:
+
+```text
+GET https://grouplink-api.grouplinkone.com/reports?name=relatorio_completo_leituras
 ```
 
-Com isso:
-- O código faz um requests no link
-- Baixa o relatório
-- Normaliza os dados
-- Salva em **CSV** em uma pasta específica
+A resposta retorna a lista de relatórios criados, incluindo o mais recente, já com:
+
+- id
+- status (precisa estar como "completed")
+- download_url (link assinado e temporário do DigitalOcean Spaces)
+
+Exemplo de resposta (resumido):
+```bash
+{
+  "rows": [
+    {
+      "id": "394332",
+      "name": "relatorio_completo_leituras",
+      "status": "completed",
+      "created_at": "2025-08-25T17:41:48.250Z",
+      "download_url": "https://gl-uploads-oo-prod.nyc3.digitaloceanspaces.com/gl-uploads-oo-prod/jobs/org-id{ORG_ID}/394332/output.zip?...assinatura..."
+    }
+  ]
+}
+```
+
+### 3. Download do relatório (GET download_url)
+
+O script usa o download_url retornado pela API para:
+
+- Fazer download do ZIP assinado.
+- Extrair o CSV de dentro dele.
+- Normalizar encoding/separador.
+- Salvar no destino configurado (C:\relatorios-grouplink\nao-excluir).
 
 
 ## 🔍 Como descobrir o fluxo da API

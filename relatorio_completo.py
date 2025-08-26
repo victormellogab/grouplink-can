@@ -1,16 +1,16 @@
 from datetime import datetime, timedelta
 
 def gerar_datas_automaticas():
-    # Define o início do dia de hoje em UTC (00:00:00)
-    hoje = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
-
-    # Calcula o final do período como ontem 23:59:59
-    data_until = hoje - timedelta(seconds=1)
+    # Momento atual em UTC
+    agora = datetime.utcnow()
 
     # Calcula o início do período como 15 dias atrás à meia-noite
-    data_from = hoje - timedelta(days=15)
+    data_from = (agora - timedelta(days=15)).replace(hour=0, minute=0, second=0, microsecond=0)
 
-    # Converte datas para formato ISO 8601 com sufixo Z (UTC)
+    # "Until" é o instante atual
+    data_until = agora
+
+    # Converte para ISO 8601 com sufixo Z (UTC)
     from_iso = data_from.isoformat() + "Z"
     until_iso = data_until.isoformat() + "Z"
 
@@ -27,7 +27,6 @@ def gerar_payload():
         "params": {
             "from": from_iso,
             "until": until_iso,
-            "group_ids": []  # --> Lista de grupos vazia por padrão
+            "group_ids": []
         }
     }
- 

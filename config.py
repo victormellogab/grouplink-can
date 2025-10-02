@@ -1,18 +1,22 @@
 import os
 from dotenv import load_dotenv
+import sys
 
-# Carrega variáveis de ambiente do arquivo .env
-load_dotenv()
+# Pega o diretório do .exe ou do script
+if getattr(sys, 'frozen', False):  # está rodando como .exe
+    BASE_DIR = os.path.dirname(sys.executable)
+else:  # rodando como script Python
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Obtém a chave de autenticação Bearer do .env
+# Carrega o .env a partir do mesmo diretório do exe/script
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
+# Pega a chave de autenticação
 BEARER_KEY = os.getenv("TOKEN_BEARER")
 
-# URL base da API para requisições de relatórios
 BASE_URL = "https://grouplink-api.grouplinkone.com/reports?name="
 
-# Cabeçalhos HTTP padrão para autenticação e tipo de conteúdo JSON
 HEADERS = {
     "Authorization": BEARER_KEY,
     "Content-Type": "application/json"
 }
- 
